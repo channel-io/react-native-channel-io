@@ -2,9 +2,6 @@ require 'digest'
 require 'fileutils'
 require 'tmpdir'
 
-# ChannelIOSDK is no longer published to the CocoaPods trunk (read-only since 2026-12-02).
-# Download the xcframework zip for the pinned version from mobile-static.channel.io,
-# verify its SHA-256, and vendor it from this package so app Podfiles need no extra source.
 module ChannelIOSdk
   ZIP_URL = 'https://mobile-static.channel.io/ios/%s/cocoapod-xcframework.zip'.freeze
   FRAMEWORK_NAME = 'ChannelIOFront.xcframework'.freeze
@@ -12,7 +9,6 @@ module ChannelIOSdk
 
   module_function
 
-  # Returns the xcframework path relative to package_root, for s.vendored_frameworks.
   def install_xcframework(version:, sha256:, package_root:)
     relative_path = File.join(SDK_DIR, version, FRAMEWORK_NAME)
     framework_path = File.join(package_root, relative_path)
@@ -58,7 +54,6 @@ module ChannelIOSdk
     zip_path
   end
 
-  # The zip holds ChannelIOFront/ChannelIOFront.xcframework (plus dSYMs and LICENSE).
   def extract(zip_path, destination)
     FileUtils.mkdir_p(destination)
     Dir.mktmpdir('extract-', destination) do |tmp|
