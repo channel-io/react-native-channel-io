@@ -55,3 +55,6 @@ buck-out/
     
 rn59example/ios/Pods
 rn59example/ios/Carthage 
+
+# ChannelIOSDK xcframework downloaded by RNChannelIO.podspec
+channel-io-sdk/
