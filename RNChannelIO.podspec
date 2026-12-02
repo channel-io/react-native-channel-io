@@ -1,3 +1,8 @@
+require File.join(__dir__, "ios", "channel_io_sdk")
+
+channel_io_sdk_version = "13.4.0"
+channel_io_sdk_sha256 = "6f491ef82a93efe6f3c5e8d9016e92e059e72a56392b5f7930db6bfde2f7dff5"
+
 Pod::Spec.new do |s|
   s.name         = "RNChannelIO"
   s.version      = "0.6.0"
@@ -15,6 +20,11 @@ Pod::Spec.new do |s|
   s.ios.deployment_target = '15.0'
   
   s.dependency "React"
-  s.dependency "ChannelIOSDK", '13.3.6'
+
+  s.vendored_frameworks = ChannelIOSdk.install_xcframework(
+    version: channel_io_sdk_version,
+    sha256: channel_io_sdk_sha256,
+    package_root: __dir__
+  )
 
 end
