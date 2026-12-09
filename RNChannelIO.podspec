@@ -1,7 +1,7 @@
 require File.join(__dir__, "ios", "channel_io_sdk")
 
-channel_io_sdk_version = "13.4.0"
-channel_io_sdk_sha256 = "6f491ef82a93efe6f3c5e8d9016e92e059e72a56392b5f7930db6bfde2f7dff5"
+channel_io_sdk_version = "13.4.2"
+channel_io_sdk_sha256 = "e318bb65f34ff2497ac3673451d131282bd7175d661d0aef9a007a159930b21e"
 
 Pod::Spec.new do |s|
   s.name         = "RNChannelIO"
