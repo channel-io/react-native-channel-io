@@ -1,6 +1,6 @@
 {
   "name": "react-native-channel-plugin",
-  "version": "0.13.11",
+  "version": "0.13.12",
   "description": "react native module for channel io",
   "main": "index.ts",
   "scripts": {
